@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --cs-ivory: #FFFDF9;
+  --cs-light-pink: #FCE7F3;
+  --cs-baby-pink: #FBCFE8;
+  --cs-lavender: #F3E8FF;
+  --cs-lavender-strong: #7C3AED;
+  --cs-baby-blue: #E0F2FE;
+  --cs-soft-mint: #DCFCE7;
+  --cs-pale-yellow: #FEF9C3;
+  --cs-silver-glaze: #F1F5F9;
+  --cs-gold-glaze: #FEF3C7;
+  --cs-ink: #1F1B2E;
+  --cs-muted: #5B5470;
+  --cs-border: #E9E2F5;
+
+  /* Override Round 2 CSS variables to blend seamlessly into soft pastel palette */
+  --bg: #FFFDF9;
+  --surface: #FFFFFF;
+  --surface-subtle: #F7F4FC;
+  --text: #1F1B2E;
+  --text-secondary: #4C4563;
+  --text-muted: #6E6785;
+  --border: #E9E2F5;
+  --border-strong: #D5C8EB;
+  --accent: #7C3AED;
+  --accent-hover: #6D28D9;
+  --accent-soft: #F3E8FF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes csFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes csPulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.cs-robot-float {
+  animation: csFloat 4.2s ease-in-out infinite;
+}
+
+.cs-robot-thinking {
+  animation: csPulseSoft 1.8s ease-in-out infinite;
+}
+
+.cs-pastel-hero {
+  background: radial-gradient(circle at 12% 18%, rgba(252, 231, 243, 0.75), transparent 45%),
+    radial-gradient(circle at 86% 14%, rgba(224, 242, 254, 0.8), transparent 45%),
+    radial-gradient(circle at 52% 85%, rgba(254, 249, 195, 0.55), transparent 55%),
+    linear-gradient(180deg, #FFFDF9 0%, #FAF5FF 100%);
+}
+
+.cs-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--cs-border);
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.06);
+}
+
+.cs-admin-shell {
+  background: radial-gradient(circle at 8% 12%, rgba(252, 231, 243, 0.72), transparent 42%),
+    radial-gradient(circle at 92% 18%, rgba(243, 232, 255, 0.78), transparent 45%),
+    #FFFDF9;
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline — ClariScope AI</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #FFFDF9; color: #1F1B2E; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; }
+      .card { max-width: 440px; background: #FFFFFF; border: 1px solid #E9E2F5; border-radius: 20px; padding: 28px; text-align: center; box-shadow: 0 12px 32px rgba(109, 40, 217, 0.08); }
+      h1 { font-size: 1.35rem; margin: 0 0 8px; }
+      p { color: #5B5470; line-height: 1.5; }
+      button { margin-top: 16px; background: #7C3AED; color: #fff; border: 0; padding: 10px 18px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>You are currently offline</h1>
+      <p>ClariScope AI keeps your private project data off insecure public caches. Reconnect to sync projects, Quote Lock verification, and AI tools.</p>
+      <button onclick="window.location.reload()">Retry Connection</button>
+    </div>
+  </body>
+</html>
