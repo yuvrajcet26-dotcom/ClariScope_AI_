@@ -80,30 +80,36 @@ if (fs.existsSync(dbPath)) {
   }
 }
 
+const vercelProjectFile = path.resolve(process.cwd(), '.vercel', 'project.json');
+if (!fs.existsSync(vercelProjectFile)) {
+  console.log("Not linked to a Vercel project yet. Run 'npx.cmd vercel login' and 'npx.cmd vercel link' once first.");
+  process.exit(1);
+}
+
+function runVercel(args, stdinValue) {
+  const bin = process.platform === 'win32' ? 'cmd.exe' : 'npx';
+  const fullArgs = process.platform === 'win32' ? ['/d', '/s', '/c', 'npx.cmd', 'vercel', ...args] : ['vercel', ...args];
+  execFileSync(bin, fullArgs, {
+    input: stdinValue,
+    stdio: stdinValue !== undefined ? ['pipe', 'ignore', 'pipe'] : 'ignore',
+    encoding: 'utf8',
+  });
+}
+
 let synced = 0;
+let failed = 0;
 for (const key of SYNC_KEYS) {
   const val = envVars[key];
   if (!val) continue;
-  for (const targetEnv of ['production', 'preview']) {
-    try {
-      execFileSync('npx.cmd', ['vercel', 'env', 'rm', key, targetEnv, '--yes'], { stdio: 'ignore' });
-    } catch {
-      // Key might not exist yet
-    }
-    try {
-      execFileSync('npx.cmd', ['vercel', 'env', 'add', key, targetEnv], {
-        input: `${val}\n`,
-        stdio: ['pipe', 'ignore', 'ignore'],
-      });
-      if (targetEnv === 'production') {
-        synced += 1;
-        console.log(`Synced ${key} -> Vercel (production & preview)`);
-      }
-    } catch {
-      console.log(`Skipped ${key} (run 'npx vercel link' once before syncing env vars)`);
-      process.exit(0);
-    }
+  try {
+    runVercel(['env', 'add', key, '--environment', 'production,preview', '--force', '--yes'], val);
+    synced += 1;
+    console.log(`Synced ${key} -> Vercel (production & preview)`);
+  } catch (err) {
+    failed += 1;
+    const reason = err instanceof Error ? err.message.split(/\r?\n/)[0] : String(err);
+    console.log(`Failed ${key}: ${reason}`);
   }
 }
 
-console.log(`Done. ${synced} secret/config key(s) permanently stored on Vercel across deployments.`);
+console.log(`Done. ${synced} secret/config key(s) synced to Vercel (${failed} failed). Run 'npx.cmd vercel --prod' to redeploy.`);
